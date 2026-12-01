@@ -1,9 +1,10 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { ArrowRight } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
+import { publicContact } from '../../data/publicContact';
 
 export const ContactCtaSection: React.FC = () => {
-  const { t, language, navigateTo } = useApp();
+  const { t, navigateTo } = useApp();
 
   return (
     <section className="py-20 sm:py-24 bg-[#F2F0EB]">
@@ -23,14 +24,21 @@ export const ContactCtaSection: React.FC = () => {
         </p>
 
         <div className="pt-4 flex flex-wrap justify-center gap-4">
-          <button
-            onClick={() => navigateTo('contact')}
-            className="inline-flex items-center gap-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#202320] hover:bg-[#323632] transition-colors shadow-sm"
+          <a
+            href={publicContact.phoneHref}
+            className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-[#202320] hover:bg-[#323632] transition-colors"
           >
-            <span>{language === 'el' ? 'Φόρμα Επικοινωνίας' : 'Contact Form'}</span>
-            <ArrowRight className="w-4 h-4 text-[#B49A70]" />
-          </button>
-          
+            <Phone className="w-4 h-4 text-[#B49A70] shrink-0" />
+            {publicContact.phone}
+          </a>
+          <a
+            href={publicContact.emailHref}
+            className="inline-flex max-w-full items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#202320] bg-white border border-[#E5E1DA] hover:border-[#B49A70] transition-colors"
+          >
+            <Mail className="w-4 h-4 text-[#B49A70] shrink-0" />
+            <span className="break-all">{publicContact.email}</span>
+          </a>
+
           <button
             onClick={() => navigateTo('about')}
             className="inline-flex items-center gap-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#202320] bg-[#FAF9F6] hover:bg-white border border-[#E5E1DA] hover:border-[#B49A70]/60 transition-colors"

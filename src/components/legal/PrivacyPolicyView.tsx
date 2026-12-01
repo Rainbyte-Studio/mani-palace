@@ -52,8 +52,8 @@ export const PrivacyPolicyView: React.FC = () => {
               </h2>
               <p>
                 {language === 'el'
-                  ? 'Συλλέγουμε αποκλειστικά τα δεδομένα που μας παρέχετε οικειοθελώς μέσω της φόρμας επικοινωνίας του ιστοτόπου (Ονοματεπώνυμο, Διεύθυνση Ηλεκτρονικού Ταχυδρομείου, Τηλέφωνο, Μήνυμα).'
-                  : 'We collect solely the data provided voluntarily by you through our website contact form (Full Name, Email Address, Telephone, Message).'}
+                  ? 'Όταν επικοινωνείτε μαζί μας τηλεφωνικά ή μέσω email ή υποβάλλετε αίτημα σχετικά με ακίνητο μέσω του ιστοτόπου, ενδέχεται να επεξεργαστούμε τα στοιχεία επικοινωνίας και τις πληροφορίες που μας παρέχετε για το αίτημά σας.'
+                  : 'When you contact us by phone or email, or submit a property-related enquiry through the website, we may process the contact details and information you provide in connection with your enquiry.'}
               </p>
             </section>
 

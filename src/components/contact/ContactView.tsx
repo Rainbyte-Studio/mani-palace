@@ -1,47 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { Mail, Phone, Clock, Check, ArrowRight, ShieldCheck, AlertCircle, Globe } from 'lucide-react';
+import { Mail, Phone, Clock, ShieldCheck, Globe } from 'lucide-react';
+import { publicContact } from '../../data/publicContact';
 
 export const ContactView: React.FC = () => {
-  const { t, language, settings, addEnquiry } = useApp();
-
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
-  const [gdprConsent, setGdprConsent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMessage('');
-
-    if (!gdprConsent) {
-      setErrorMessage(language === 'el' ? 'Απαιτείται η συγκατάθεση για την Πολιτική Απορρήτου.' : 'Privacy consent is required.');
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      await addEnquiry({
-        enquiryType: 'general_contact',
-        fullName,
-        email,
-        phone,
-        subject: subject || (language === 'el' ? 'Επικοινωνία μέσω manipalace.com' : 'Contact via manipalace.com'),
-        message,
-        gdprConsent,
-      });
-      setSubmitSuccess(true);
-    } catch {
-      setErrorMessage(language === 'el' ? 'Παρουσιάστηκε σφάλμα κατά την αποστολή.' : 'An error occurred while sending your message.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const { t } = useApp();
 
   return (
     <div className="bg-[#FAF9F6] py-16 sm:py-24">
@@ -61,10 +24,10 @@ export const ContactView: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-3xl">
           
           {/* Left Column: Corporate Identity & Contact Details */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="space-y-8">
             <div className="bg-white border border-[#E5E1DA] p-8 space-y-6">
               <h2 className="font-serif text-2xl text-[#202320] font-normal">
                 {t.contact.directContact}
@@ -86,39 +49,35 @@ export const ContactView: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Direct Phone only if configured */}
-                {settings.phone ? (
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 border border-[#E5E1DA] flex items-center justify-center text-[#B49A70] shrink-0">
-                      <Phone className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#777A75] block font-semibold mb-0.5">
-                        {language === 'el' ? 'Τηλέφωνο' : 'Telephone'}
-                      </span>
-                      <a href={`tel:${settings.phone}`} className="font-mono text-sm hover:text-[#B49A70]">
-                        {settings.phone}
-                      </a>
-                    </div>
+                {/* Phone */}
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 border border-[#E5E1DA] flex items-center justify-center text-[#B49A70] shrink-0">
+                    <Phone className="w-4 h-4" />
                   </div>
-                ) : null}
+                  <div>
+                    <span className="text-[10px] uppercase tracking-wider text-[#777A75] block font-semibold mb-0.5">
+                      {t.contact.phoneLabel}
+                    </span>
+                    <a href={publicContact.phoneHref} className="font-mono text-sm hover:text-[#B49A70]">
+                      {publicContact.phone}
+                    </a>
+                  </div>
+                </div>
 
-                {/* Direct Email only if configured */}
-                {settings.email ? (
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 border border-[#E5E1DA] flex items-center justify-center text-[#B49A70] shrink-0">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#777A75] block font-semibold mb-0.5">
-                        Email
-                      </span>
-                      <a href={`mailto:${settings.email}`} className="text-sm hover:text-[#B49A70]">
-                        {settings.email}
-                      </a>
-                    </div>
+                {/* Email */}
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 border border-[#E5E1DA] flex items-center justify-center text-[#B49A70] shrink-0">
+                    <Mail className="w-4 h-4" />
                   </div>
-                ) : null}
+                  <div>
+                    <span className="text-[10px] uppercase tracking-wider text-[#777A75] block font-semibold mb-0.5">
+                      Email
+                    </span>
+                    <a href={publicContact.emailHref} className="break-all text-sm hover:text-[#B49A70]">
+                      {publicContact.email}
+                    </a>
+                  </div>
+                </div>
 
                 {/* Communication hours */}
                 <div className="flex items-start gap-3">
@@ -136,11 +95,6 @@ export const ContactView: React.FC = () => {
                 </div>
               </div>
 
-              {!settings.phone && !settings.email && (
-                <div className="p-4 bg-[#FAF9F6] border border-[#E5E1DA] text-xs text-[#777A75] leading-relaxed font-light">
-                  {t.contact.directContactNote}
-                </div>
-              )}
             </div>
 
             {/* Official Corporate Registry Card */}
@@ -157,140 +111,7 @@ export const ContactView: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E5E1DA] shadow-sm p-8 sm:p-10">
-            {submitSuccess ? (
-              <div className="text-center py-12 space-y-4">
-                <div className="w-12 h-12 bg-[#202320] text-[#B49A70] flex items-center justify-center mx-auto mb-4">
-                  <Check className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-2xl text-[#202320]">
-                  {language === 'el' ? 'Το μήνυμα απεστάλη επιτυχώς' : 'Message Sent'}
-                </h3>
-                <p className="text-sm text-[#777A75] font-light max-w-md mx-auto leading-relaxed">
-                  {t.contact.successMsg}
-                </p>
-                <div className="pt-6">
-                  <button
-                    onClick={() => {
-                      setSubmitSuccess(false);
-                      setFullName('');
-                      setEmail('');
-                      setPhone('');
-                      setSubject('');
-                      setMessage('');
-                    }}
-                    className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#202320] border border-[#E5E1DA] hover:border-[#B49A70]"
-                  >
-                    {language === 'el' ? 'Νέο Μήνυμα' : 'New Message'}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                
-                {errorMessage && (
-                  <div className="p-3 bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{errorMessage}</span>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="sm:col-span-2">
-                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#777A75] mb-1">
-                      {t.owners.formName} *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#FAF9F6] border border-[#E5E1DA] text-[#202320] focus:outline-none focus:border-[#B49A70]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#777A75] mb-1">
-                      {t.owners.formEmail} *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#FAF9F6] border border-[#E5E1DA] text-[#202320] focus:outline-none focus:border-[#B49A70]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#777A75] mb-1">
-                      {t.owners.formPhone}
-                    </label>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#FAF9F6] border border-[#E5E1DA] text-[#202320] focus:outline-none focus:border-[#B49A70]"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#777A75] mb-1">
-                      {t.contact.formSubject}
-                    </label>
-                    <input
-                      type="text"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#FAF9F6] border border-[#E5E1DA] text-[#202320] focus:outline-none focus:border-[#B49A70]"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#777A75] mb-1">
-                      {t.contact.formMessage} *
-                    </label>
-                    <textarea
-                      required
-                      rows={5}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#FAF9F6] border border-[#E5E1DA] text-[#202320] focus:outline-none focus:border-[#B49A70]"
-                    />
-                  </div>
-                </div>
-
-                {/* GDPR Consent */}
-                <div className="flex items-start gap-2.5 pt-2">
-                  <input
-                    type="checkbox"
-                    id="contact-gdpr"
-                    required
-                    checked={gdprConsent}
-                    onChange={(e) => setGdprConsent(e.target.checked)}
-                    className="mt-0.5 rounded border-[#E5E1DA] text-[#202320] focus:ring-[#B49A70]"
-                  />
-                  <label htmlFor="contact-gdpr" className="text-xs text-[#777A75] leading-relaxed cursor-pointer">
-                    {t.owners.formGdpr} *
-                  </label>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting || !gdprConsent}
-                  className="w-full py-3.5 px-6 text-xs font-semibold uppercase tracking-wider text-white bg-[#202320] hover:bg-[#323632] disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
-                >
-                  <span>{isSubmitting ? t.common.submitting : t.contact.sendButton}</span>
-                  <ArrowRight className="w-4 h-4 text-[#B49A70]" />
-                </button>
-
-              </form>
-            )}
-          </div>
-
         </div>
-
       </div>
     </div>
   );

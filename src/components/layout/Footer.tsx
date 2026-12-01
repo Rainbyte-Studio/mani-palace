@@ -1,9 +1,11 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { Mail, Phone, Globe, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Mail, Phone, Globe, ShieldCheck } from 'lucide-react';
+
+import { publicContact } from '../../data/publicContact';
 
 export const Footer: React.FC = () => {
-  const { navigateTo, settings, t, language } = useApp();
+  const { navigateTo, t, language } = useApp();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -121,33 +123,20 @@ export const Footer: React.FC = () => {
                 </span>
               </div>
               
-              {settings.email ? (
-                <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#B49A70] shrink-0" />
-                  <a href={`mailto:${settings.email}`} className="text-xs hover:text-white transition-colors">
-                    {settings.email}
-                  </a>
-                </div>
-              ) : null}
-
-              {settings.phone ? (
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#B49A70] shrink-0" />
-                  <a href={`tel:${settings.phone}`} className="text-xs hover:text-white transition-colors">
-                    {settings.phone}
-                  </a>
-                </div>
-              ) : null}
-
-              <div className="pt-2">
-                <button
-                  onClick={() => navigateTo('contact')}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#B49A70] hover:text-white transition-colors underline underline-offset-4"
-                >
-                  <span>{language === 'el' ? 'Φόρμα Επικοινωνίας' : 'Contact Form'}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </button>
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#B49A70] shrink-0" />
+                <a href={publicContact.emailHref} className="break-all text-xs hover:text-white transition-colors">
+                  {publicContact.email}
+                </a>
               </div>
+
+              <div className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#B49A70] shrink-0" />
+                <a href={publicContact.phoneHref} className="break-all text-xs hover:text-white transition-colors">
+                  {publicContact.phone}
+                </a>
+              </div>
+
             </div>
           </div>
 
